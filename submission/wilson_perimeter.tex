@@ -1,0 +1,1511 @@
+% Compile with pdfLaTeX. The AI contribution is described at the end of the paper.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\definecolor{accent}{RGB}{16,68,87}
+\definecolor{ink}{RGB}{42,61,77}
+\usepackage[colorlinks=true,allcolors=accent,pdfencoding=auto,
+  pdfauthor={Jinbo Zhang},pdftitle={A vanishing perimeter coefficient for center-neutral Wilson loops at weak coupling}]{hyperref}
+\newcommand{\ManuscriptAuthor}{Jinbo Zhang\quad{\small University of California, Irvine}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{\mathrm d}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\law}{\mathcal G}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\inn}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\RE}{\operatorname{Re}}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\dist}{dist}
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\renewcommand{\arraystretch}{1.11}
+\renewcommand{\topfraction}{.92}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt plus .3pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\allowdisplaybreaks[2]
+\pagestyle{myheadings}
+\markboth{}{\small\color{ink}\sffamily Perimeter bounds for center-neutral Wilson loops\hfill}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent} MATHEMATICAL PHYSICS \quad $\cdot$ \quad 20 DECEMBER 2026}\\[10pt]
+{\LARGE\bfseries A vanishing perimeter coefficient for\\[3pt]
+center-neutral Wilson loops at weak coupling\par}
+\vspace{9pt}
+{\normalsize\ManuscriptAuthor}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+For compact connected Lie groups with a faithful Wilson action on
+$\Z^d$, $d\ge3$, we obtain a rectangular Wilson loop lower bound
+$\exp[-K(b)(R+T)]$ with $K(b)=O(b^{-1/(d+2)})$ as the coefficient
+$b$ of the plaquette trace tends to infinity. The bound applies to
+every center-neutral Wilson representation, including the defining
+representation of $\SO$. It holds under the common free-box limit
+hypothesis in Nissim's perimeter theorem. We also construct, at
+every $b>0$, a translation-invariant Gibbs state satisfying the
+bound in all coordinate planes, without a uniqueness assumption.
+We prove coordinate reflection positivity in translation-invariant
+Wilson Gibbs states by a local change of the transfer kernel.
+Diagonal reflections are supplied separately. The quantitative
+step uses a frame of spatially averaged plaquette curvatures. An
+integration by parts prevents degeneracy, while positivity of a
+differentiated crossing kernel bounds the one-step change.
+\end{abstract}
+
+\section{The bound and the choice of state}\label{sec:main}
+Let $G$ be a compact connected Lie group with a faithful unitary
+representation $\rho$ of degree $N_0$. Identify $G$ with its image
+in $\mathrm U(N_0)$, and put $\ell=\dim_{\R}G$. We take $\ell>0$,
+since the trivial group needs no proof. The Wilson representation
+$\tau:G\to\mathrm U(\VV)$ has finite degree $q\ge1$ and is
+\emph{center-neutral}, meaning $\tau(z)=I$ for $z\in Z(G)$.
+Representations are continuous. Write $e_1,\ldots,e_d$ for the
+coordinate vectors.
+
+Assign $U_{x,i}\in G$ to the link from $x$ to $x+e_i$ and its inverse
+to the reverse link. A path product $U_\gamma$ is in traversal order.
+Let $Q_{ij}(x)$ be the plaquette product in the order $i,j,-i,-j$,
+starting at $x$. Use one copy of each geometric plaquette $p$.
+In a finite free box the law is
+\begin{equation}\label{eq:law}
+ \frac1Z\exp\left(b\sum_p\RE\Tr Q_p\right)\prod_{x,i}\ds U_{x,i},
+ \qquad b>0 ,
+\end{equation}
+with normalized Haar measure on each link of the box. In infinite
+volume a Gibbs state has the corresponding conditional density on
+each finite set of links, including every plaquette touching that set
+(the Dobrushin--Lanford--Ruelle or DLR condition).
+Let $\law_b$ be the set of translation-invariant Gibbs states.
+For a coordinate $R$ by $T$ rectangle in the $i,j$ plane, based at
+any site, put
+\[
+ W_{ij}(R,T)=q^{-1}\Tr\tau(U_{\partial(R\times T)}),\qquad
+ w_{ij}(R,T)=\mu W_{ij}(R,T).
+\]
+
+\begin{theorem}\label{thm:main}
+For $d\ge3$ there exists $C=C(d,G,\rho,\tau)<\infty$ such that, with
+\[
+ k_d(b)=
+ \begin{cases}
+   1+\log(1/b),&0<b\le1,\\
+   b^{-1/(d+2)},&b\ge1 ,
+ \end{cases}
+\]
+the following assertions hold.
+\begin{enumerate}
+ \item For every $b>0$ there exists a single $\mu_b\in\law_b$
+ satisfying, simultaneously for all coordinate rectangles,
+ \begin{equation}\label{eq:main}
+     w_{ij}(R,T)\ \ge\ \exp\{-C k_d(b)(R+T)\},
+       \qquad R,T\in\Z_{\ge1}.
+ \end{equation}
+ One may take a finite mixture of limits on explicitly specified
+ periodic lattices. The state can be chosen independently of $\tau$.
+ \item Whenever the common translation-invariant limit of the
+ elongated free boxes in \cite[Assumption 1.6]{Nis} exists,
+ \eqref{eq:main} holds for that limit itself.
+ \item More generally, for a given pair $i,j$, \eqref{eq:main} holds
+ for every $\mu\in\law_b$ having reflection positivity in the two
+ diagonal directions $x_i\pm x_j$ in the sense of
+ Section~\ref{sec:diag}. In every $\mu\in\law_b$, the numbers
+ $w_{ij}(R,T)$ are real and nonnegative.
+\end{enumerate}
+\end{theorem}
+
+In particular, for the defining action and defining loop of $\SO$
+the large-$b$ coefficient is at most $C_d b^{-1/(d+2)}$.
+For $\mathrm{SU}(n)$ this theorem applies, for example, to the
+adjoint loop with the defining action. It does not apply to the
+defining loop of $\mathrm{SU}(n)$ for $n\ge2$.
+In the states and planes of \eqref{eq:main} the lattice static rate
+$\lim_{T\to\infty} -T^{-1}\log w_{ij}(R,T)$ exists and is at most
+$C k_d(b)$, uniformly in $R$. Indeed log convexity below makes the
+successive slopes of $\log w_{ij}(R,T)$ nondecreasing. These estimates
+do not assert optimal powers, uniqueness of the Gibbs state,
+a continuum limit or a continuum mass gap.
+
+A second result applies to every translation-invariant Gibbs
+state. It concerns a straight line with local covariant endpoint
+fields, often called a gluelump correlator. We use
+$\inn{A}{B}_{\HS}=\Tr(A^*B)$.
+
+\begin{theorem}\label{thm:straight}
+For every $b>0$ and time direction there is a continuous field
+$Z$ with values in $\operatorname{Hom}(\WW,\VV)$ for a finite-dimensional
+Hilbert space $\WW$, with $\|Z\|_{\HS}\le1$. It uses only spatial
+links at time zero within distance $C\max(1,b^{1/(d+2)})$ of the
+origin and transforms as $Z\mapsto\tau(g_0)Z$ under
+$U_{xy}\mapsto g_xU_{xy}g_y^{-1}$. For every $\mu\in\law_b$,
+\begin{equation}\label{eq:straight}
+ g_n=\mu\inn{Z}{\tau(U_{[0,ne_1]}) Z_{ne_1}}_{\HS}
+       \ \ge\ c\exp[-C k_d(b)n],\qquad n\ge0 ,
+\end{equation}
+for $c>0$ independent of $b,n,\mu$.
+Here $e_1$ denotes the chosen time direction and the subscript on
+$Z$ denotes translation. The field is independent of $\mu$.
+\end{theorem}
+
+\begin{corollary}[Two static sources]\label{cor:pair}
+Put $x=0$, $y=Re_2$, $R\ge1$. In every $\mu\in\law_b$ there
+are endpoint fields at these sites with the same norm, locality
+and covariance bounds as in Theorem~\ref{thm:straight}, for which
+\[
+       \mu\!\left[C_x(n)\overline{C_y(n)}\right]\ge
+                       c\exp[-C k_d(b)n]\qquad(n\ge0),
+\]
+where $C_z(n)=\inn{Z_z}{\tau(U_{[z,z+ne_1]})Z_{z+ne_1}}_{\HS}$
+and the endpoint at time $n$ is the translate of the one at time
+zero. The constants are uniform in the separation $R$.
+\end{corollary}
+
+The endpoint choice can again be made independently of the state.
+The corollary controls a pair of sources with local fields attached.
+Its proof does not require spatial clustering. The passage to a
+bare rectangular Wilson loop in Theorem~\ref{thm:main} uses
+additional diagonal reflections.
+
+\paragraph{Previous work.}
+The motivating question is Physics Commons PC-141, node YM-C7
+\cite{PC}. A strong-coupling result for the defining $\SO$ model
+appears in \cite{NisSC}. Nissim's subsequent manuscript \cite{Nis}
+gives a general center-neutral perimeter lower bound, using the
+common free-box limit assumption. Its Theorem 1.9 and Remark 2.26
+give a coefficient $O(1+b+|\log b|)$, since $b=2\beta$ there.
+The dependence at large $b$ is singled out in Remarks 1.10 and
+2.26. We retain the strategy of inserting covariant fields at the
+ends of a Wilson line and reflecting twice across diagonals. The
+reflection argument goes back to gauge models with Higgs fields
+\cite{EJKFM}. Our changes concern the size of the coefficient, the
+construction of the state and the scope of the straight-line bound.
+We restrict the group to be connected to make the adjoint action
+faithful modulo the center. The argument is independent of any
+formal verification of \cite{Nis}.
+
+For $\mathrm{SU}(n)$, Eriksson \cite[Theorem 2.2]{Eriksson}
+discusses variational bounds on single- and two-source spectral
+energies using a one-step gluelump ratio on spatial tori.
+Here we construct normalized local fields with an explicit
+vanishing rate directly in infinite-volume states. The estimates
+for rectangles concern the expectation of the loop itself.
+
+\paragraph{Proof outline.}
+Coordinate reflections give log convexity of a straight correlator.
+Consequently the relevant quantity is the ratio $g_1/g_0$. At
+$L=\lfloor b^{1/(d+2)}\rfloor$ we use the scale of averaged
+curvature columns given by $s=(bL^d)^{-1/2}$. We prove that the smallest
+singular value of the resulting frame exceeds $c s$ with probability
+at least $3/4$. On two neighboring time slices the mean squared
+change of a column is at most
+\[
+                C\left(\frac1{bL^{d+1}}+\frac{L}{b^2}\right)
+                    \le C'\frac{s^2}{L}.
+\]
+The first term comes from a spatial difference of the averaging
+weights. The second pays for parallel transport. A regularized
+polar factor and a fixed tensor map turn the frame into $Z$,
+giving $g_0\ge c$ and $1-g_1/g_0\le C/L$.
+
+Sections~\ref{sec:coord}--\ref{sec:diag} develop the reflection
+inequalities and construct the boundary limits.
+Section~\ref{sec:local} gives estimates on thin strips and
+spatial patches. Sections~\ref{sec:field}--\ref{sec:step} prove
+the two frame estimates. Sections~\ref{sec:convert}--\ref{sec:close}
+construct the endpoint and close the loops. Throughout, $C,c$ denote
+positive constants that may change from line to line. In quantitative
+bounds they depend only on $d,G,\rho,\tau$, unless stated otherwise.
+
+\section{Coordinate reflections in translation-invariant states}\label{sec:coord}
+This section supplies a boundary-independent version of the coordinate
+reflection inequalities needed below. We give details since an
+infinite-volume state obtained with other boundary identifications
+need not come with a finite-volume coordinate reflection argument.
+For the usual finite-volume framework see \cite{OS,FILS}.
+
+\subsection{Temporal gauge on a finite set of columns}
+Call the first coordinate time. On any finite time interval set the
+time links to the identity by gauge transformations along each
+required column, starting from one reference slice. Denote the
+resulting spatial link arrays in consecutive slices by $X_t$.
+Only finitely many columns are needed for any local calculation.
+For example, starting at slice zero, take $g_{0,z}=I$ and
+$g_{t+1,z}=g_{t,z} U_{(t,z),1}$. The remaining common gauge action
+on the spatial arrays is
+\[
+       (hX_t)_{zw}=h_z(X_t)_{zw}h_w^{-1}.
+\]
+A Gibbs state is invariant under any fixed finitely supported gauge
+transformation. Condition on the exterior of all links incident to
+the changed vertices and use invariance of the trace and Haar measure.
+In particular the aligned arrays have a law invariant under this
+common gauge action on any finite support. One may average the
+reference frames independently with Haar measure. This shows also
+that the expectation of a function of the aligned arrays is
+independent of the reference slice. Indeed changing the reference
+conjugates the arrays by a common, possibly configuration-dependent,
+spatial gauge change, which disappears in the frame average.
+Shifts can therefore be made in all directions under $\mu\in\law_b$.
+
+For conditional integrations first condition on the time links, so
+that the changes into temporal gauge are fixed. The crossing
+plaquette weight for a finite set $J$ of spatial links in two
+successive layers is
+\begin{equation}\label{eq:K}
+ K_J(x,y)=\prod_{e\in J}\exp\{b\,\RE\Tr(x_e y_e^*)\}.
+\end{equation}
+The spatial interaction involving the $J$ links of a single slice is
+written $V_R(x)>0$, where $R$ consists of the exterior spatial
+neighbors in that slice. It is the product of the Boltzmann weights
+of all spatial plaquettes touching $J$. These descriptions also hold
+inside conditional expectations on arbitrarily chosen finite
+patches. One includes the columns of all neighbors needed for this
+calculation. We never fix a gauge on an infinite set of links.
+
+\begin{theorem}[Coordinate reflection]\label{thm:coord}
+Let $\mu\in\law_b$. For any real continuous local functions $F,G$
+of finitely many consecutive spatial arrays the forms
+\begin{align*}
+ B_{\rm bond}(F,G)&=\mu[F(X_0,X_{-1},\ldots)\,G(X_1,X_2,\ldots)],\\
+ B_{\rm site}(F,G)&=\mu[F(X_0,X_{-1},\ldots)\,G(X_0,X_1,\ldots)]
+\end{align*}
+are symmetric and positive semidefinite. The complex forms with
+conjugation of the first factor are therefore Hermitian positive
+semidefinite. One can use any finite-dimensional Hilbert space
+inner product, conjugate-linear in the first argument.
+\end{theorem}
+
+This formulation suffices for path and field gluings. For a
+gauge-invariant glued expression one simply reads it in temporal
+gauge, where all its straight time transports disappear. For
+instance two fields at different times are contracted at the same
+spatial site. In the original variables the intervening time line
+is present. The two forms also give the ordinary reflection
+inequalities for gauge-invariant observables in a half-space.
+
+\subsection{A local kernel comparison}
+All integral operators on a patch use product probability Haar
+measure. Denote positive semidefinite order by $\preceq$. For
+continuous symmetric kernels on a finite patch, positivity of
+the integral quadratic form is equivalent to positivity on every
+finite list of points. One direction follows by integration or
+finite sums, the other by testing on linear combinations of
+normalized indicators of shrinking neighborhoods. Haar measure
+has full support. We use two elementary properties of $K=K_J$.
+
+First, on the space of restrictions of polynomials in the real and imaginary parts of
+matrix entries of degree at most $m$, $K$ is invertible. Indeed $K$
+preserves this finite-dimensional space by writing $y_e=x_e h_e$
+in the integral. Its quadratic form is a sum of squares of all
+monomial moments, with strictly positive coefficients, by the
+exponential series in real coordinates. If this form vanishes on a polynomial, the
+polynomial is orthogonal to itself. In particular $K$ has dense
+range in continuous functions in the uniform norm by Stone--Weierstrass. The same
+approximation holds with continuous parameters on compact spaces.
+Approximate by finite sums of products of functions of the parameters
+and polynomials of the links, and invert $K$ on each polynomial.
+
+Second, a finite sum of outer products of such polynomials, with
+bounded parameter coefficients, is a bounded bilinear form in
+either the $K$ or the $K^2$ norm. For a polynomial $p=Kq$,
+\[
+ |\inn{p}{f}|\le\|q\|_2\,\|Kf\|_2,\qquad K^2\preceq\|K\|K .
+\]
+Here $K^2$ denotes operator composition. These observations can
+be used with constants depending on the patch, degree and $b$.
+
+The two local denominators below correspond to one or two
+time steps. In the first case we suppress the empty subscript $R$.
+\begin{align}
+ D(x,y)&=K_J(x,y) &&\text{across a bond},\label{eq:DK}\\
+ D_R(x,y)&=\int K_J(x,z)V_R(z)K_J(z,y)\,\ds z
+                  &&\text{across a site}.\label{eq:D2}
+\end{align}
+In the second case $x,y$ are the two neighboring outer slices on
+$J$, while $R$ consists of links outside $J$ in the middle slice.
+The current $D$ is pointwise bounded away from zero. In
+\eqref{eq:D2}, $D_R\succeq c_J K_J^2$ for fixed $b$, uniformly
+in $R$, by the minimum of $V_R$.
+
+\begin{lemma}[Insertion on a cut]\label{lem:insert}
+For either denominator, let $M_R(x,y)$ be a continuous real kernel
+on the same variables. In the site case its parameter $R$ uses
+only finitely many middle links outside $J$. If it is positive semidefinite for
+each $R$, then
+\begin{equation}\label{eq:pos}
+                  \mu\!\left[\frac{M_R(x,y)}{D_R(x,y)}\right]\ge0 .
+\end{equation}
+If it is skew-symmetric in $x,y$ for each $R$, this expectation is
+zero. All quotients here and below are pointwise quotients.
+\end{lemma}
+
+\begin{proof}
+We can average the numerator under the common spatial gauge action
+on all its arguments, including $R$. This leaves the expectation
+unchanged since $D$ is invariant. This averaging preserves
+positivity or skew symmetry, respectively. The quotient after averaging defines a gauge-invariant
+local observable $u$ in the original links, independent of the
+choice of frames.
+
+It suffices first to treat finite polynomial kernels in $x,y$
+with continuous parameter coefficients. Indeed a continuous
+positive kernel can be approximated uniformly, also in $R$, by
+positive kernels of this kind. For a fine finite net $z_i$ in the
+patch space and a subordinate continuous partition of unity $p_i$,
+use $\sum_{i,j}p_i(x)M_R(z_i,z_j)p_j(y)$, then approximate the
+$p_i$ by polynomials. The same construction preserves skew
+symmetry. Common gauge averaging preserves the finite degree.
+For the polynomial case the two observations above imply
+\begin{equation}\label{eq:bounded}
+ |\inn{f}{M_R g}|\le C
+   \inn{f}{D_R f}^{1/2}\inn{g}{D_R g}^{1/2}.
+\end{equation}
+Consequently, relative to $D_R$, replacing $D_R$ by $D_R-tM_R$
+has bilinear norm at most $q(t)$, where
+\[
+ q(t)=1\quad\text{for }M_R\succeq0,\quad 0\le t\le 1/C,
+ \qquad q(t)=(1+C^2t^2)^{1/2}\quad\text{for skew }M_R.
+\]
+Indeed on the completed space with inner product induced by
+$D_R$ the change is $I-tA$, with $0\le A\le C I$ in the first
+case and $A^*=-A$, $\|A\|\le C$ in the second. We also take
+$|t|$ small enough that $1-tu>0$ pointwise.
+
+Use a free cylinder with a spatial box of side $m$, spatial volume
+$V=m^{d-1}$, and time layers $0,\ldots,hN$, where $h=1$ or $2$
+according to the cut. In each step of $h$ time units place identical
+translated patches on a fixed sparse spatial grid inside the box.
+There are $p_m$ patches per step, with $p_m/V$ bounded below as
+$m\to\infty$. The grid spacing ensures disjoint supports in each
+cut and, for $h=2$, that no spatial plaquette touches two middle
+patches. Multiply by $1-tu$ at every placement.
+
+In temporal gauge the unperturbed one-step transfer operator is
+\[
+          T(X,Y)=v(X) K_{\rm all}(X,Y) v(Y),
+\]
+where $v$ is the square root of the full spatial Boltzmann weight.
+The time links can be integrated out in a free cylinder by
+successive gauge changes, since the insertions are gauge invariant.
+Let $S$ be the changed transfer for $h$ time units. Then
+\begin{equation}\label{eq:transfernorm}
+ |\inn{f}{Sg}|\le q(t)^{p_m}
+     \inn{f}{T^h f}^{1/2}\inn{g}{T^h g}^{1/2}.
+\end{equation}
+For $h=1$ this follows by tensorization on disjoint patch
+kernels, with multiplication by $v$ on both sides. More explicitly
+the product form before the outer multipliers is the tensor
+product of the patch forms and the unchanged form on all other
+links. On the corresponding product Hilbert space the relative
+operators are $I-tA$ on each patch and the identity elsewhere.
+Their tensor product has norm at most $q(t)^{p_m}$. This proves
+the bound first on finite sums of product functions, then by
+density since the integral kernels are bounded. For $h=2$ first fix the
+middle links outside the patches. Integrating the middle links
+of each patch gives precisely $D_R-tM_R$, since $u$ is independent
+of those integrated links. The other middle plaquette factors are
+positive scalars. The remaining two crossing weights have the
+form $a(X)a(Y)$ for fixed middle exterior. Thus at fixed exterior
+we again have a tensor product estimate, with rank-one factors
+on the remaining links and the two outer multipliers $v$.
+Integrate this estimate using Cauchy--Schwarz in the common exterior
+variables to obtain \eqref{eq:transfernorm}. This proves
+$\|S\|\le q(t)^{p_m}\|T\|^h$, even for the nonsymmetric change.
+
+The ratio of changed and original free partition functions is
+$\inn{v}{S^N v}/\inn{v}{T^{hN}v}$. Its logarithm is at most
+$Np_m\log q(t)+C_m$. In fact $T$ is positive compact with
+strictly positive kernel, so a top unit eigenvector can be taken
+nonnegative by the variational principle, and has strictly
+positive overlap with $v$. Retaining its term in the denominator
+proves the bound with $C_m$ independent of $N$.
+
+To apply this to $\mu$, condition on the exterior of the cylinder.
+The omitted boundary interaction has oscillation at most
+$C_b(V+hN m^{d-2})$, by counting boundary plaquettes.
+This bounds the logarithmic cost of replacing free by conditional
+expectation for any positive weight. Indeed, the conditional density
+relative to the free law lies between the exponentials of plus
+and minus this oscillation. For the product $W$ of the insertions
+we have $\mu\log W\le\log\mu W$. Translation
+invariance and the preceding bound give
+\[
+ Np_m\,\mu\log(1-tu)
+   \le Np_m\log q(t)+C_m+C_b(V+hN m^{d-2}).
+\]
+Divide by $Np_m$, let $N$ tend to infinity at fixed $m$, then
+let $m$ tend to infinity. We have $\mu\log(1-tu)\le\log q(t)$.
+The right derivative at zero proves \eqref{eq:pos} in the
+positive case. Both signs of $t$ are available in the skew case
+and the right side is $O(t^2)$. Finally pass to the uniform kernel
+approximations. This last limit requires no uniformity in their
+relative norm bounds.
+\end{proof}
+
+\subsection{Removing the outermost layer}
+\begin{proof}[Proof of Theorem~\ref{thm:coord}]
+We detail the reduction since positivity for adjacent arrays by
+itself is insufficient to give reflection positivity at all depths.
+For a bond and tests only on the two adjacent arrays, apply
+Lemma~\ref{lem:insert} with
+$M(x,y)=K_J(x,y)F(x)F(y)$, taking $J$ to contain the supports.
+For symmetry use the skew kernel
+$K_J(x,y)[F(x)G(y)-G(x)F(y)]$.
+For a site, take tests using the middle array and at most one
+further layer on either side. Include all required links in $J$.
+At fixed exterior of the middle patch, integrate the central
+variables $z$ conditionally. The resulting quotient has denominator
+\eqref{eq:D2} and, on the diagonal of the reflection form, numerator
+\[
+   \int V_R(z)\,[K_J(x,z)F(z,x)]\,[K_J(y,z)F(z,y)]\,\ds z .
+\]
+This is a positive kernel. The antisymmetrized expression for two
+tests is skew, proving symmetry as well.
+
+Number the arrays on each side by depth starting at zero, with the
+site array common to both sides at depth zero for a site cut.
+Suppose the deepest array used has depth $r\ge2$. Let $J$ contain
+all links used there by the tests. On each side integrate the $J$
+links $x$ one layer inward, at depth $r-1$, conditionally on all
+other variables. The two patches do not interact. With $z$ the
+$J$ links at depth $r$, the weight of the integration on one side is
+\[
+             K_J(x,z)H(x,\xi)\,\ds x ,
+\]
+up to normalization. Here $\xi$ collects the retained variables of
+depth at most $r-1$ on that side, including any needed exterior
+neighbors and the inward neighbor array on $J$. The function $H$
+is continuous and bounded above and below by positive constants.
+There is no dependence on the outer array except through the
+displayed kernel and the test. The unnormalized integral
+\[
+ h(z,\xi)=\int K_J(x,z)H(x,\xi)F(x,z,\xi)\,\ds x
+\]
+can be approximated uniformly by
+$\int K_J(x,z)p(x,\xi)\,\ds x$ by the density proved above.
+Thus we may replace $F$ by the shallower test $p(x,\xi)/H(x,\xi)$
+with arbitrarily small error in the conditional average.
+The conditional normalizers have a uniform positive lower bound
+for this fixed patch and $b$. The two conditional averages remain
+uniformly bounded, so their products converge, regardless of the
+sizes of the replacement tests before averaging. Use the same
+replacement on both sides for each test. This proves the reduction
+in depth for positivity and symmetry.
+
+There is one remaining case, the bond with depth one. The two
+integrated patches $x,y$ are now adjacent across the cut and their
+conditional weight has the extra factor $K_J(x,y)$. Expand this
+factor uniformly as a limit of finite sums
+$\sum_\ell u_\ell(x)u_\ell(y)$ by its exponential series. For
+example, writing $z,w$ for the outer patch variables and $\xi,\eta$
+for the respective retained variables at depth zero, the joint
+weight is proportional to
+\[
+ K_J(x,z)H(x,\xi)\ K_J(x,y)\ H(y,\eta)K_J(y,w).
+\]
+Here $H$ contains the spatial factors touching the patch.
+Only $K_J(x,y)$ is expanded.
+For each term the two conditional numerator integrations separate.
+Include $u_\ell$ in the test on each side and apply the preceding
+approximation to each integral. The normalizer throughout is the
+original joint conditional normalizer. Consequently the desired
+quadratic form is a limit of finite sums of expectations of
+\begin{equation}\label{eq:cancelK}
+          \frac{G_\ell(X_0)G_\ell(X_1)}{K_J(x,y)} .
+\end{equation}
+Indeed division cancels the original crossing factor in the
+numerator, exactly as in the two separated integrations. First
+choose a finite expansion, then take the two integral approximation
+errors to zero for that expansion. The joint normalizer is bounded
+below. If $J'$ includes $J$ and the full support of $G_\ell$, the
+numerator relative to the denominator $K_{J'}$ in
+\eqref{eq:cancelK} is
+\[
+ K_{J'\setminus J}\,G_\ell(X_0)G_\ell(X_1).
+\]
+It is a positive kernel, so Lemma~\ref{lem:insert} applies. The
+same cancellation with two different tests and antisymmetrization
+gives zero for the skew part. This proves the theorem. Complex and vector-valued forms follow by sesquilinear extension and summation over components.
+\end{proof}
+
+\subsection{Consequences for lines and rectangles}
+For a spatial field $Z$ as in Theorem~\ref{thm:straight}, the two
+forms applied to copies at depths $a,b\ge0$ give positive matrices
+$(g_{a+b})$ and $(g_{a+b+1})$. This uses translation invariance and
+the cancellation of straight time lines in temporal gauge. For
+fixed $s$ use instead the matrix-valued spatial transporter along
+a straight segment of length $s$ in the representation $\tau$,
+with inner product $\Tr(A^*B)/q$. The matrices for the sequence $w_{1j}(n,s)$ are
+again positive. Either sequence $u_n$ thus satisfies
+\begin{equation}\label{eq:logcv}
+    u_n\ge0,\qquad u_n^2\le u_{n-1}u_{n+1}\quad(n\ge1)
+\end{equation}
+by the diagonal entries and adjacent minors. A bounded sequence
+with these properties is nonincreasing. A positive increase would
+force all subsequent ratios to be at least the first increasing
+ratio, and an increase from zero contradicts the same minors.
+For $u_0,u_1>0$ the sequence is positive and
+$u_n\ge u_0(u_1/u_0)^n$. Applying these facts in both directions
+of a rectangle, with degenerate loops equal to one, yields
+\begin{equation}\label{eq:area}
+  1\ge w_{ij}(r,s)\ge w_{ij}(1,1)^{rs}
+     \qquad(r,s\ge1).
+\end{equation}
+When $w_{ij}(1,1)=0$ use nonnegativity directly.
+These arguments work for every unitary Wilson representation,
+regardless of its action on the center. Reversal of a path conjugates
+the normalized trace, so the real expectations are independent of
+the orientation. For $Z$ we will make $g_1/g_0$ close to one by spatial averaging.
+
+\section{Diagonal cuts and a choice of infinite-volume states}\label{sec:diag}
+For a plane $P$ of the form $x_i\pm x_j=a$, $a\in\Z$, let $\theta$
+reflect vertices in $P$ and transport oriented links by their
+endpoints. Diagonal reflection positivity means that
+\[
+        B_P(F,G)=\mu\inn{F}{\theta G}
+\]
+is Hermitian positive semidefinite for continuous local
+functions of links supported in the same closed half-space. In
+this notation $(\theta G)(U)=G(\theta U)$, using the same component
+basis on both sides. We require both signs and all integer offsets
+for the chosen pair. In particular this implies invariance under
+the reflection for half-space tests by taking one argument constant.
+
+In a symmetric free box the proof is short. Keep the links in $P$
+fixed. The noncrossing part of the density splits into a shared
+weight and equal reflected weights. A plaquette that straddles
+the plane is in the $i,j$ plane, with two opposite vertices on $P$.
+Its two paths between these vertices are interchanged by reflection.
+Their transports $A,B$ give the crossing weight
+$\exp(b\,\RE\Tr AB^*)$.
+Expanding in real and imaginary parts of the entries produces a sum of products of identical
+functions of the two halves with nonnegative coefficients. The
+finite product of such expansions converges absolutely and
+uniformly. Integration of the two halves therefore gives a sum of
+squares for $B_P(F,F)$ and a Hermitian form for $B_P(F,G)$.
+The shared links are integrated last.
+
+The elongated boxes of \cite[Assumption 1.6]{Nis} have vertex set
+$[-m,m]^d\cap\Z^d$ extended by one layer at the positive end of a
+chosen axis. For a diagonal through zero elongate along an axis
+different from $i,j$. Under the stated common limit condition the
+preceding proof passes to the limit on every local test. Translation
+gives every offset. That limit belongs to $\law_b$, since the DLR
+equations for a fixed patch involve only finitely many links and
+continuous kernels.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.75cm,y=.75cm,font=\footnotesize]
+\definecolor{warm}{RGB}{179,82,42}
+\begin{scope}[shift={(0,-2)}]
+\fill[accent!6] (0,0) rectangle (4,4);
+\draw[step=1,black!22,thin] (0,0) grid (4,4);
+\draw[ink,thick] (0,0) rectangle (4,4);
+\draw[accent,line width=1.4pt] (0,0)--(4,4);
+\draw[dashed,warm,thick] (2,0)--(4,2) (0,2)--(2,4);
+\fill[warm] (2,0) circle (2.6pt) (0,2) circle (2.6pt);
+\node[anchor=north] at (2,-.1) {$u$};
+\node[anchor=east] at (-.1,2) {$\theta u$};
+\node[align=center,text=ink] at (2,5.3) {\textbf{Ordinary periods}};
+\end{scope}
+\begin{scope}[shift={(5.6,0)},scale=.66]
+\fill[accent!13] (0,0)--(4,4)--(6,2)--(2,-2)--cycle;
+\fill[warm!8] (2,-2)--(6,2)--(8,0)--(4,-4)--cycle;
+\begin{scope}
+\clip (0,0)--(4,4)--(8,0)--(4,-4)--cycle;
+\draw[step=1,black!25,thin] (0,-4) grid (8,4);
+\end{scope}
+\draw[ink,thick] (0,0)--(4,4)--(8,0)--(4,-4)--cycle;
+\draw[accent,line width=1.4pt] (0,0)--(4,4) (4,-4)--(8,0);
+\draw[warm,line width=1.4pt] (2,-2)--(6,2);
+\node[anchor=south east,text=accent] at (2,2) {$s=0$};
+\node[anchor=south west,text=warm] at (6,2) {$s=N$};
+\node[anchor=north west,text=accent] at (6,-2) {$s=2N$};
+\node[text=ink] at (2.75,1) {$+$};
+\node[text=ink] at (5.25,-1) {$-$};
+\node[align=center,text=ink] at (4,5.0) {\textbf{Diagonal periods}};
+\end{scope}
+\end{tikzpicture}
+\caption{Reflection swapping two axes. On an ordinary torus of side
+four the opposite level is shifted, as witnessed by $u=(2,0)$ and
+$\theta u=(0,2)$. With diagonal periods, $s=x_i-x_j$ is taken
+modulo $2N$ (here $N=4$). The two blue segments are identified.
+The middle cut is fixed pointwise modulo periods.}
+\label{fig:torus}
+\end{figure}
+
+\begin{proposition}\label{prop:torus}
+Fix $i,j$. On the periodic quotient of $\Z^d$ by the subgroup
+generated by
+\[
+       N(e_i+e_j),\qquad N(e_i-e_j),\qquad
+       N e_k\quad (k\notin\{i,j\})
+\]
+use \eqref{eq:law} with the periodic plaquettes. Every local
+subsequential limit as $N\to\infty$ belongs to $\law_b$ and has
+both required diagonal reflection inequalities for $i,j$.
+\end{proposition}
+
+\begin{proof}
+Compactness of the link group and a diagonal subsequence give local
+limits after lifting the configurations periodically. Translation
+invariance passes to the limit. The period lattice has shortest
+nonzero vector length at least $N$, so any fixed finite patch
+and its interactions eventually embed without identifications.
+The DLR equations pass to the limit as in the box case.
+
+Write $s=x_i\pm x_j-a$ modulo $2N$. Reflection sends $s$ to $-s$
+and preserves the period lattice in its linear part.
+Both cuts $s=0,N$ are pointwise fixed modulo periods, since at
+$s=N$ the displacement is a period. The two slabs $0\le s\le N$
+and $-N\le s\le0$ meet on these cuts. For $N\ge4$ each plaquette
+is contained in a slab or straddles a single cut. In the latter
+case it has exactly the two-path factor described above, also at
+the opposite cut. The sum-of-squares proof applies. Any fixed
+half-space test fits into its slab for all sufficiently large $N$,
+proving the assertion.
+\end{proof}
+
+The distinction between direct and diagonal periodic identifications
+is important here, as emphasized in \cite[Sec.~5.4 and p.~51]{Biskup}.
+We need no coordinate reflection inequality on these finite skew
+tori. Theorem~\ref{thm:coord} is applied to their limits. Conversely
+we infer no diagonal inequality for a general limit of ordinary tori.
+
+\section{Local energy and transport}\label{sec:local}
+We now work in any $\mu\in\law_b$. Put
+\[
+        V(Q)=N_0-\RE\Tr Q=\tfrac12\|I-Q\|^2 .
+\]
+We use $\|\cdot\|$ for the Frobenius norm here, including
+in the identity defining $V$. For a finite box $B$ let $H_B=\sum_{p\subset B} V(Q_p)$, and let
+$Z_B(s)$ in this section denote the free integral of $\exp(-s H_B)$.
+Here $|B|$ counts sites. A box with one layer in some directions is
+allowed.
+
+\begin{lemma}\label{lem:expo}
+For $b\ge2$ and every rectangular box $B$,
+\begin{equation}\label{eq:expo}
+       \mu\exp\{\tfrac12 b H_B\}\le\exp(C |B|).
+\end{equation}
+In particular for every plaquette and fixed $k\ge1$,
+$\mu\|I-Q_p\|^k\le C_k b^{-k/2}$.
+\end{lemma}
+
+\begin{proof}
+Here is the free-energy input, given with elementary bounds to
+keep track of the order of limits. For boxes $A$ with all side
+lengths growing and fixed $s\ge1$,
+\begin{equation}\label{eq:pressure}
+ \limsup_A\left|\frac{\log Z_A(s)}{|A|}
+                  +\frac{\ell}{2}(d-1)\log s\right|\le C .
+\end{equation}
+For the lower bound set a spanning tree to the identity. This
+preserves product Haar measure on the other links by conditioning
+on the tree and rotating at the vertices. Constrain the remaining
+$|E_A|-|A|+1$ links to distance $s^{-1/2}$ of the identity.
+The Haar mass of this ball is at least $c s^{-\ell/2}$ by smooth
+local coordinates on the $\ell$-dimensional group. Each plaquette costs
+at most a constant in the exponent. For the upper bound fix just
+the first-axis links to the identity along their separate lines
+and discard all plaquettes except those containing the first
+direction. For each transverse link position the remaining integral
+is a chain of nearest-neighbor differences. Each step contributes
+$\int\exp(-sV(Q))\,\ds Q\le C s^{-\ell/2}$, by the same coordinates
+and compactness away from the identity. Both counts divided by
+$|A|$ tend to $d-1$. This proves \eqref{eq:pressure}.
+
+For the positive weight $F=\exp(b H_B/2)$ reflect just beyond
+one face through a bond plane. Theorem~\ref{thm:coord} gives
+$(\mu F)^2\le\mu(F\,\theta F)$ by testing against one.
+The two reflected boxes are disjoint, and their internal energies
+sum to at most the energy of the doubled box. Iterating in every
+direction gives
+\[
+    |B|^{-1}\log\mu\exp(bH_B/2)
+       \le |A|^{-1}\log\mu\exp(bH_A/2)
+\]
+for successively doubled boxes $A$. By conditioning on the exterior
+of $A$, the last expectation is bounded above by
+$Z_A(b/2)/Z_A(b)$ times an exponential in $Cb$ times the
+boundary size. Keep $b$ fixed while taking all sides to infinity.
+Equation~\eqref{eq:pressure} proves \eqref{eq:expo}. Use a box of
+four vertices for the moment assertion.
+\end{proof}
+
+We record a consequence for averages on two adjacent spatial
+patches. Write $m=d-1$, and let $B$ lie in a box of time thickness
+at most two and spatial sides at most $C_0 L$, $L\ge2$.
+For any fixed bound on the multiplicity of the plaquettes in the
+sum, put
+\[
+        A_L=L^{-m}\sum_{p\subset B}\|I-Q_p\|^2 .
+\]
+For any random variable $0\le D\le C_0$ we have
+\begin{equation}\label{eq:patch}
+     \mu(D A_L)\le \frac Cb\big(\mu D+\exp(-cL^m)\big).
+\end{equation}
+Indeed the exponential moment in \eqref{eq:expo} gives
+$\mu(b A_L>u)\le \exp((C-cu)L^m)$.
+Split at a sufficiently large constant and integrate the upper
+tail. The constants in \eqref{eq:patch} may also depend on $C_0$
+and the multiplicity bound. No independence is needed.
+
+\begin{lemma}[Thin strips]\label{lem:strip}
+If $\gamma$ is the boundary of a $1$ by $r$ coordinate rectangle,
+then for $b\ge2$
+\begin{equation}\label{eq:thin}
+       \mu\|I-U_\gamma\|^2\le C r/b .
+\end{equation}
+Let $P_x$ denote the product on the path from zero to $x$ in
+coordinate order, time first, allowing negative steps. For $|x|_1
+\le C_0 L$ one has
+\begin{equation}\label{eq:move}
+       \mu\|P_x U_{x,i}P_{x+e_i}^{-1}-I\|^2\le C L/b .
+\end{equation}
+In temporal gauge, if $P_z(X)$ and $P_z(Y)$ are the ordered
+spatial transports on two adjacent time slices then
+\begin{equation}\label{eq:moveT}
+       \mu\|P_z(X)-P_z(Y)\|^2\le C L/b
+                        \quad (|z|_1\le C_0 L).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first assertion follows from
+$1-w^\rho_{ij}(1,r)\le r(1-w^\rho_{ij}(1,1))$ by \eqref{eq:area}
+applied to the action representation $\rho$, for which
+$\mu\|I-U_\gamma\|^2=2N_0(1-w_{ij}^{\rho}(1,r))$, and
+Lemma~\ref{lem:expo}. For \eqref{eq:move}, move the last step back
+through the later coordinate runs, one whole run at a time.
+Each change of a path product has norm equal to $\|I-U_\gamma\|$
+for one thin strip, since the other factors are unitary. The
+step then combines or cancels in its own run. There are at most
+$d-1$ changes. The time comparison moves a single time step through
+the spatial runs in the same way, with the time links equal to
+the identity. The norm of this comparison is gauge invariant when
+written with the original time links.
+\end{proof}
+
+\section{A frame of spatially averaged curvatures}\label{sec:field}
+Write $\fg\subset\mathfrak u(N_0)$ for the real Lie algebra, with
+inner product $\inn{A}{B}=\RE\Tr(A^*B)$. Denote orthogonal projection
+from the real space of complex matrices to $\fg$ by $\pi$. Then
+\begin{equation}\label{eq:proj}
+ \begin{gathered}
+ \pi(I)=0,\qquad \pi(Q^*)=-\pi(Q),\qquad
+ \pi(PQP^{-1})=\Ad_P\pi(Q),\\
+ \|Q-I-\pi(Q)\|\le C\|Q-I\|^2
+ \end{gathered}
+\end{equation}
+for $P,Q\in G$, with $\Ad_P A=PAP^{-1}$. The last estimate follows
+by expanding $Q=\exp A$ near $I$ and using compactness elsewhere.
+For the defining $\SO$ representation, $\pi(Q)=(Q-Q^t)/2$.
+
+Fix an integer $L\ge2$. Use spatial directions $2,3$.
+Write $m=d-1$, and for $r=0,\ldots,\ell-1$ put
+$\xi_r=6rL e_2$ in the spatial slice. Use the weights
+\begin{equation}\label{eq:tent}
+ a^{(r)}_z=\prod_{j=2}^d
+       \frac{(L-|z_j-(\xi_r)_j-2L|)_+}{L^2},
+ \qquad z\in\Z^{d-1}.
+\end{equation}
+Each profile sums to one, is at most $L^{-m}$ and has first
+differences bounded by $L^{-m-1}$. On a single spatial slice $X$
+define
+\begin{equation}\label{eq:field}
+    F_r(X)=\sum_z a^{(r)}_z\Ad_{P_z(X)}\pi(Q_{23}(z;X)),
+    \qquad M(X)=[F_0(X),\ldots,F_{\ell-1}(X)] ,
+\end{equation}
+with spatial paths in coordinate order from the spatial origin.
+Here $M:\R^\ell\to\fg$ transforms by left multiplication by
+$\Ad_{g_0}$. Its links lie within distance $C L$ of zero, with
+second coordinates between zero and $6\ell L$.
+Define
+\[
+                       s=(bL^d)^{-1/2}.
+\]
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.73cm,y=.68cm,font=\footnotesize]
+\definecolor{warm}{RGB}{167,77,36}
+\draw[->,black!65] (-.2,0)--(17.25,0) node[right] {$x_2/L$};
+\draw[->,black!65] (0,-.15)--(0,5.6) node[above] {$x_3/L$};
+\fill[warm!8] (6.5,.5) rectangle (11,5);
+\draw[warm,dashed,thick] (6.5,.5) rectangle (11,5);
+\node[text=warm] at (8.75,4.38) {support of $h$};
+\foreach \d/\r in {0/0,6/1,12/2}{
+\begin{scope}[shift={(\d,0)}]
+\fill[accent!12] (1,1) rectangle (3,3);
+\draw[accent!75,thick] (1,1) rectangle (3,3);
+\draw[accent,line width=1.1pt,->] (2,0)--(2,2);
+\draw[accent,line width=.8pt] (2,2) rectangle (2.45,2.45);
+\fill[accent] (2,2) circle (1.6pt);
+\node[above,text=accent] at (2,3) {$F_{\r}$};
+\end{scope}
+}
+\draw[accent,line width=1.1pt] (0,0)--(14,0);
+\fill[accent] (0,0) circle (1.8pt);
+\foreach \x in {0,2,6,8,12,14}{\draw (\x,0)--(\x,-.08) node[below] {$\x$};}
+\foreach \y in {1,3,5}{\draw (0,\y)--(-.08,\y) node[left] {$\y$};}
+\end{tikzpicture}
+\caption{Three columns at time zero, projected onto coordinates two
+and three. Each blue square contains the plaquette bases of one
+profile. A representative path to each square runs horizontally
+first. In the shaded box for column one only vertical links are
+varied. The other paths can share horizontal links without affecting
+the argument. Coordinates have been divided by $L$.}
+\label{fig:columns}
+\end{figure}
+
+We need a lower bound on the probability of spanning $\fg$ at
+scale $s$, with constants independent of the lattice state.
+
+\begin{proposition}\label{prop:lower}
+For $b\ge B L^3$ and any $\mu\in\law_b$ we have
+\[
+           \mu\{\sigma_{\min}(M)\ge c s\}\ge\tfrac34
+\]
+with $B<\infty$ and $c>0$ depending only on $d,G,\rho$.
+\end{proposition}
+
+\begin{proof}
+Fix a column $r$. Extend $\xi_r$ to spacetime by giving it first
+coordinate zero. Choose a Lipschitz cutoff $\eta$ on $\R^d$ equal
+to one on $\{0\}\times[1,4]^{d-1}$ and zero outside
+$[-2,2]\times[1/2,5]^{d-1}$, with $0\le\eta\le1$. Put
+\[
+          h_x=\frac{x_2-(\xi_r)_2}{L}\,
+                        \eta\big((x-\xi_r)/L\big).
+\]
+Thus $|h_x|\le5$, $|h_{x+e_i}-h_x|\le C/L$, and for
+$x=(0,z)$ with $a^{(r)}_z>0$ the difference in direction two
+equals $1/L$.
+
+We vary only links $(x,3)$ with $h_x\ne0$, as in Figure~\ref{fig:columns}. All other columns
+are independent of those links as functions of the configuration.
+Indeed every step in direction three of the path to $z$ is made
+after the whole second-coordinate run, and thus at second coordinate
+$z_2$. The direction-three links of a plaquette occur at $z_2$
+and $z_2+1$. For column $r'$ these coordinates lie between
+$(6r'+1)L$ and $(6r'+3)L$, disjoint from the variation interval
+$[(6r+1/2)L,(6r+5)L]$ when $r'\ne r$. Choose a unit vector
+$v\in\fg$ perpendicular to the span of the other columns, as a
+measurable function of them. For instance project the first
+available vector of a fixed basis onto the perpendicular space
+and normalize. We condition on all unvaried links, so no regularity
+is needed in this choice.
+
+Let $P_x$ use the full ordered path from the spacetime origin.
+Take the vector field $D$ on link configurations defined by
+\begin{equation}\label{eq:D}
+   D U_{x,3}=h_x(\Ad_{P_x^{-1}}v) U_{x,3},\qquad
+   D U_{x,i}=0\quad(i\ne3).
+\end{equation}
+Two facts allow us to integrate this field by parts.
+\begin{enumerate}
+\item Its divergence for product Haar measure is zero. When
+$h_x\ne0$, the path to $x$ does not use the outgoing link $(x,3)$
+since $x_3>0$. Its left multiplier is independent of that link.
+\item In any ordered path all varied links occur in the positive
+direction. Before traversing each such link at $y$ its prefix is
+$P_y$. Thus $(D P_x)P_x^{-1}$ is a scalar multiple of $v$.
+It follows by taking a commutator that $D(\Ad_{P_x^{-1}}v)=0$.
+The generators in \eqref{eq:D} remain constant along the flow.
+\end{enumerate}
+
+Let $H$ be $b$ times the sum of $V(Q_p)$ over plaquettes touching
+the varied links. Conditional integration by parts gives
+\begin{equation}\label{eq:score}
+       \mu D f=\mu(f\,D H),\qquad \mu\big[(D H)^2\big]=\mu D^2H .
+\end{equation}
+Take $f=DH$ for the second equality. Only finitely many variables
+are differentiated, and these identities apply to functions smooth
+in those variables with bounded derivatives for fixed $b,L$.
+
+For $i\ne3$ write a plaquette in the order $i,3,-i,-3$. Its
+variation based at $x$ is
+\begin{align*}
+ Q(t)&=\exp(tu)Q(0)\exp(-tw),\\
+ u&=h_{x+e_i}\Ad_{U_{x,i}P_{x+e_i}^{-1}}v,\qquad
+ w=h_x\Ad_{P_x^{-1}}v .
+\end{align*}
+We can choose this orientation because $V$ is unchanged under
+inversion. Lemma~\ref{lem:strip} and the cutoff give
+\begin{equation}\label{eq:uvw}
+                \mu\|u-w\|^2\le C(L^{-2}+L/b).
+\end{equation}
+This uses $\|\Ad_P v-v\|\le2\|P-I\|$ for unit $v$, also valid
+for the random $v$ above. For bounded $u,w$ one has
+\[
+ \left|\left.\frac{\ds^2}{\ds t^2}V(Q(t))\right|_{t=0}\right|
+       \le C\big(\|u-w\|^2+\|Q(0)-I\|^2\big).
+\]
+Indeed the real trace to bound, up to sign, is that of
+$(u^2+w^2-2wu)Q(0)$. The matrix in parentheses is $(u-w)^2$
+plus a trace-zero commutator of norm at most $C\|u-w\|$.
+Use $Q(0)-I$ for the latter term and the elementary product
+inequality. There are at most $C L^d$ affected plaquettes.
+By \eqref{eq:score}, \eqref{eq:uvw} and Lemma~\ref{lem:expo},
+for $b\ge L^3$,
+\begin{equation}\label{eq:score2}
+                    \mu\big[(DH)^2\big]\le C b L^{d-2}.
+\end{equation}
+
+Put $Y=\inn{v}{F_r}$. The derivative of the transporting prefix
+in this scalar gives zero because $\inn{v}{[v,A]}=0$ for $A\in\fg$.
+At $x=(0,z)$ the remaining derivative on a plaquette with $i=2$
+is
+\[
+           \inn{v}{\Ad_{P_x}\pi(u Q-Q w)} .
+\]
+Replacing $Q$ by $I$ and $P_x U_{x,2}P_{x+e_2}^{-1}$ by $I$
+gives $h_{x+e_2}-h_x=1/L$ on the support. The mean absolute
+error is at most $C(b^{-1/2}+\sqrt{L/b})$ by
+Lemmas~\ref{lem:expo} and \ref{lem:strip}. Thus
+$\mu|DY-1/L|\le C\sqrt{L/b}$.
+
+For $\delta>0$ take a smooth primitive $f_0$ with $0\le f_0'\le1$,
+$f_0'=1$ on $[-\delta s,\delta s]$, vanishing derivative outside
+$[-2\delta s,2\delta s]$, and $f_0(0)=0$. Equations
+\eqref{eq:score} and \eqref{eq:score2} yield
+\begin{align}
+ L^{-1}\mu\{|Y|\le\delta s\}
+  &\le \mu[D f_0(Y)]+C\sqrt{L/b} \nonumber\\
+  &\le 2\delta s\big(\mu[(DH)^2]\big)^{1/2}+C\sqrt{L/b}.
+                                                        \label{eq:smallball}
+\end{align}
+The event that $F_r$ is within $\delta s$ of the span of the other
+columns implies $|Y|\le\delta s$. Its probability is therefore
+at most $C\delta+C\sqrt{L^3/b}$. Choose $\delta$ small and $B$
+large so this is at most $1/(4\ell)$ for each $r$. With probability
+at least $3/4$ all column distances exceed $\delta s$.
+For any unit vector in $\R^\ell$ some coefficient has modulus at
+least $1/\sqrt\ell$. Projecting the corresponding linear combination
+off the other columns gives norm at least $\delta s/\sqrt\ell$.
+\end{proof}
+
+\section{The change across one time step}\label{sec:step}
+Fix a column $F=F_r$ and write $a_z=a^{(r)}_z$. Put $X=X_0$,
+$Y=X_1$ in temporal gauge. For a positive spatial
+link $e=(z,i)$ write
+\[
+           Q_e=X_eY_e^*,\qquad E_e=\pi(Q_e) .
+\]
+Here $Q_e$ is a time plaquette based at the initial spatial vertex,
+up to orientation. Define a real array on positive spatial links by
+\begin{equation}\label{eq:curl}
+ c_{z,2}=a_z-a_{z-e_3},\qquad
+ c_{z,3}=a_{z-e_2}-a_z,\qquad
+ c_{z,i}=0\quad(i\ne2,3).
+\end{equation}
+For brevity a spatial unit vector has its original index $2,\ldots,d$.
+The two vector sums we need are
+\[
+ B_X=\sum_{e=(z,i)}c_e \Ad_{P_z(X)} E_e,\qquad
+ B_Y=\sum_{e=(z,i)}c_e \Ad_{P_z(Y)} E_e .
+\]
+The same $E_e$ occurs in both expressions. In this section $|\cdot|$
+on a vector in $\fg$ denotes its real Frobenius norm.
+
+\begin{lemma}[Mixed derivative of a crossing weight]\label{lem:mixed}
+For every finite real coefficient array $c$ in these sums,
+\begin{equation}\label{eq:mixed}
+                  \mu\inn{B_X}{B_Y}\le \frac{\ell}{b}\sum_e c_e^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $J$ containing the specified links and every transport
+path in the sums. For a fixed unit vector $v\in\fg$ take the
+tangent direction
+\[
+      \dot X_e=c_e(\Ad_{P_z(X)^{-1}}v) X_e
+\]
+and define $\dot Y$ by the same rule on $Y$. The kernel
+$\mathcal M(X,Y)=D_X D_Y K_J(X,Y)$ using these respective directions is
+positive semidefinite. To see this apply the same directional
+difference quotient in the two arguments of the positive kernel,
+then take its limit. Configuration dependence of the directions
+causes no extra term, since each differentiation acts on its own
+variable.
+Writing $K_J=\exp(b\sum_e\RE\Tr X_eY_e^*)$, we get
+\[
+ \frac{\mathcal M}{K_J}
+    =b\sum_e\RE\Tr(\dot X_e\dot Y_e^*)
+       -b^2\inn{v}{B_X}\inn{v}{B_Y}.
+\]
+In fact $\RE\Tr(uQ)=-\inn{u}{\pi(Q)}$ for $u\in\fg$ and differentiation in
+the second argument gives the opposite sign. Apply
+Lemma~\ref{lem:insert} on the bond to this kernel. The first
+sum is at most $\sum_e c_e^2$ since $\|\dot X_e\|=\|\dot Y_e\|=|c_e|$.
+Summing over an orthonormal basis of $\fg$ proves \eqref{eq:mixed}.
+\end{proof}
+
+We give the comparison with the temporal increment explicitly.
+The point is that the leading sum involves a difference of
+coefficients, although $F$ is a sum of nonlinear transported
+plaquettes.
+
+\begin{lemma}[Comparison with the increment]\label{lem:comparison}
+Let $D_F=F(X)-F(Y)$. If $b\ge2$ and $L\ge2$, then
+\begin{equation}\label{eq:compare}
+ \mu|D_F-B_X|^2+\mu|D_F-B_Y|^2
+     \le C\left(\frac{L}{b^2}+\frac{\exp(-cL^m)}{b}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the square $p$ at $z$ in directions $2,3$. For each of
+its four occurrences let $e=(u,i)$ denote the underlying positive
+link and $\epsilon_{p,e}$ the sign of traversal. Let $R_{p,e}(X)$
+be the product from $z$ to $u$ along that boundary, stopping
+\emph{before} the link for a positive traversal and \emph{after}
+it for a negative one. In the latter case the negative traversal
+itself is included in the prefix. Write $Q_p(X)$ for the spatial
+plaquette, and put
+\[
+       q_e=\|I-Q_e\|,\qquad q_p(X)=\|I-Q_p(X)\|.
+\]
+We claim
+\begin{align}
+ \pi(Q_p(X))-\pi(Q_p(Y))
+    &=\sum_{e\subset p}\epsilon_{p,e}\Ad_{R_{p,e}(X)} E_e+r_p,\label{eq:localexp}\\
+ |r_p|&\le C\left(\sum_{e\subset p}q_e^2+q_p(X)^2\right).\nonumber
+\end{align}
+Indeed in $Q_p(Y)$ substitute $Y_e=Q_e^* X_e$ for a positive
+traversal and $Y_e^*=X_e^* Q_e$ for a negative one. Move the
+insertions to the front by conjugating with their $X$ prefixes.
+The linear part of $Q_p(X)-Q_p(Y)$ is
+\[
+     \sum_{e\subset p}\epsilon_{p,e}
+        R_{p,e}(X) E_e R_{p,e}(X)^* Q_p(X).
+\]
+By \eqref{eq:proj}, $Q_e-I-E_e$ and $Q_e^*-I+E_e$ have norms at most $C q_e^2$. Every product of two or more differences is
+bounded by $C\sum q_e^2$, since there are just four factors of
+bounded norm. Replacing the final $Q_p(X)$ by $I$ costs at most
+$C q_p(X)\sum q_e$. Applying $\pi$ proves
+\eqref{eq:localexp} globally, without a small-angle condition.
+
+Multiply \eqref{eq:localexp} by $a_z \Ad_{P_z(X)}$ and sum. In doing
+so there are three errors to estimate.
+\begin{enumerate}
+\item The remainder $\sum_z a_z \Ad_{P_z(X)}r_p$ has squared $L^2$
+norm at most $C/b^2$ by Jensen and the fourth moments in
+Lemma~\ref{lem:expo}.
+\item The change of the transporting paths contributes
+\[
+       \sum_z a_z (\Ad_{P_z(X)}-\Ad_{P_z(Y)})\pi(Q_p(Y)).
+\]
+Using $\|\Ad_U-\Ad_V\|_{\op}\le 2\|U-V\|$, its squared norm is bounded by $C D A_L$ from \eqref{eq:patch}, with
+$D=\sum_z a_z\|P_z(X)-P_z(Y)\|^2$ and a patch containing the
+two spatial supports. We have $D\le C$ and $\mu D\le C L/b$
+by \eqref{eq:moveT}. Hence this contribution has the required
+bound in \eqref{eq:compare}.
+\item Replace $P_z(X)R_{p,e}(X)$ by the canonical $P_u(X)$.
+For each occurrence the mean squared norm of their difference
+is at most $C L/b$, by applying \eqref{eq:move} along the at
+most four prefix steps, reversed as necessary.
+Use Cauchy--Schwarz in the sum over occurrences with weights
+$a_z$, taking
+\[
+     D=\sum_z a_z\sum_{e\subset p}
+              \|P_z(X)R_{p,e}(X)-P_u(X)\|^2.
+\]
+Again $D\le C$ and $\mu D\le C L/b$. In detail, the error is a sum of terms bounded in norm by
+$2 a_z\|P_z(X)R_{p,e}(X)-P_u(X)\|\,\|E_e\|$.
+The other squared factor in Cauchy--Schwarz, $\sum_z a_z
+\sum_{e\subset p}\|E_e\|^2$, is at most $C A_L$ by $\|E_e\|\le C q_e$, the weight bound and
+bounded multiplicity. The patch now includes the time plaquettes.
+Equation~\eqref{eq:patch} gives the same estimate.
+\end{enumerate}
+After these replacements every positive link has net coefficient
+$\sum_{p\ni e}\epsilon_{p,e} a_z=c_e$ in \eqref{eq:curl}.
+This proves the assertion for $B_X$. Interchanging $X,Y$
+reverses the signs of $D_F$ and $E_e$ and gives the assertion for
+$B_Y$ with the same estimates.
+\end{proof}
+
+\begin{proposition}\label{prop:step}
+For $L=\lfloor b^{1/(d+2)}\rfloor$ and all sufficiently large $b$,
+\[
+           \mu |D_F|^2\le
+             C\left(\frac1{b L^{d+1}}+\frac{L}{b^2}\right).
+\]
+\end{proposition}
+\begin{proof}
+For vectors $D,B,B'$ write $M=(B+B')/2$. The identity
+$|M|^2=\inn{B}{B'}+|B-B'|^2/4$ implies
+\[
+ |D|^2\le2|M|^2+2|D-M|^2
+      =2 \inn{B}{B'}+|D-B|^2+|D-B'|^2 .
+\]
+Apply this with $D=D_F$, $B=B_X$, $B'=B_Y$. There are
+$O(L^m)$ terms of size $O(L^{-m-1})$ in \eqref{eq:curl}, so
+$\sum c_e^2\le C L^{-m-2}=C L^{-d-1}$. Use Lemmas~\ref{lem:mixed}
+and \ref{lem:comparison}, absorbing the exponential tail since
+$b<(L+1)^{d+2}$.
+\end{proof}
+
+In particular the first-layer comparison uses only the positive
+mixed derivative of the crossing kernel. It requires no bound on
+an inverse transfer matrix.
+
+\section{From the frame to a Wilson endpoint}\label{sec:convert}
+The adjoint representation on $\fg$ is real orthogonal.
+We complexify it when using tensor powers and use its original
+Euclidean norm on real vectors. We first fix an intertwiner.
+
+\begin{lemma}\label{lem:rep}
+For some $k\ge0$ there is a complex linear map of Hilbert--Schmidt
+norm one
+\[
+   J:\fg_{\C}^{\otimes k}\longrightarrow\VV,\qquad
+   J\,\Ad_g^{\otimes k}=\tau(g)J .
+\]
+\end{lemma}
+\begin{proof}
+The kernel of $\Ad$ is the center. Indeed an element acting
+trivially on $\fg$ commutes with all exponentials, which generate
+the connected group. The algebra generated by the real entries of
+$\Ad$ and constants thus separates points of $G/Z(G)$.
+By Stone--Weierstrass the complex span of the entries of all its
+tensor powers, including degree zero, is uniformly dense on that
+quotient. For a linear map $A$ from a tensor power to $\VV$,
+average $\tau(g)A(\Ad_g^{\otimes k})^*$ in Haar measure. This gives
+an intertwiner. If all such averages vanished, testing matrix
+units for $A$ would make every entry of $\tau$ orthogonal to that
+dense span, impossible since $\tau$ descends to the quotient and
+is unitary. Normalize a nonzero average.
+\end{proof}
+
+This is the tensor-power mechanism used also for endpoint fields
+in \cite[Lemma 2.5]{Nis}. Here the feature space is the Lie algebra,
+which permits the following normalization at the scale of the
+averaged fields.
+
+\subsection{Weak coupling}
+Use $L=\lfloor b^{1/(d+2)}\rfloor$ and $s=(b L^d)^{-1/2}$.
+For a real matrix $M:\R^\ell\to\fg$ set
+\begin{equation}\label{eq:polar}
+      A_s(M)=M(M^* M+s^2 I)^{-1/2}.
+\end{equation}
+This is a contraction in operator norm and is equivariant under
+left orthogonal transformations. Furthermore
+\begin{equation}\label{eq:lipschitz}
+    \|A_s(M)-A_s(M')\|_{\HS}\le s^{-1}\|M-M'\|_{\HS}.
+\end{equation}
+To see this, apply $u(t)=t/\sqrt{t^2+s^2}$ to the self-adjoint
+matrix with off-diagonal blocks $M,M^*$ and zero diagonal.
+The upper-right block is $A_s(M)$. For self-adjoint $D,E$ with
+orthonormal eigenbases $v_i,w_j$ and eigenvalues $\lambda_i,\eta_j$,
+\[
+  \|u(D)-u(E)\|_{\HS}^2
+    =\sum_{i,j}|u(\lambda_i)-u(\eta_j)|^2
+              |\inn{v_i}{w_j}|^2
+    \le s^{-2}\|D-E\|_{\HS}^2 .
+\]
+The two off-diagonal blocks contribute equally, proving the claim.
+
+Take $\WW=(\C^\ell)^{\otimes k}$. With complexification understood,
+define a field on one slice by
+\begin{equation}\label{eq:normalized}
+                 Z(X)=J A_s(M(X))^{\otimes k}.
+\end{equation}
+A zeroth tensor power is the scalar identity.
+The transformation rule follows from Lemma~\ref{lem:rep} and the
+transformation of $M$. The norm is at most one. On the event of
+Proposition~\ref{prop:lower} every singular value of $A_s(M)$ is at
+least $c/\sqrt{1+c^2}$. Thus $\|Z\|_{\HS}$ is at least the $k$th
+power of that number, using $\|J\|_{\HS}=1$ and the fact that the
+frame is square. Since $b/L^3\to\infty$ for $d\ge3$, for all
+sufficiently large $b$ we obtain
+\begin{equation}\label{eq:G0}
+                     g_0=\mu\|Z\|_{\HS}^2\ge c'>0.
+\end{equation}
+
+On adjacent slices in temporal gauge,
+$\mu\|Z(X)-Z(Y)\|_{\HS}^2=2(g_0-g_1)$.
+Telescoping the tensor powers of two contractions in operator norm,
+using \eqref{eq:lipschitz} and Proposition~\ref{prop:step} for
+each of the $\ell$ columns, gives
+\begin{align}
+       2(g_0-g_1)
+        &\le k^2s^{-2}\,\mu\|M(X)-M(Y)\|_{\HS}^2 \nonumber\\
+        &\le C\left(\frac1L+\frac{L^{d+1}}b\right)\le C'/L .
+                                                     \label{eq:G1}
+\end{align}
+Choose a fixed $B$ large enough that $g_1/g_0\ge1-C''/L\ge1/2$
+and all preceding large-$b$ estimates hold for $b>B$.
+Equation~\eqref{eq:logcv} then proves \eqref{eq:straight} in
+this range, since $(1-C''/L)^n\ge\exp(-2C'' n/L)$.
+
+\subsection{Bounded couplings}
+For $0<b\le B$ we use a finite polynomial version of the one-edge
+estimate of \cite[Lemma 2.20]{Nis}. At sites $z_r=(4r+1)e_2$,
+$0\le r<\ell$, form the columns
+$\Ad_{P_{z_r}}\pi(Q_{23}(z_r))$, with straight prefixes in direction
+two. Denote the resulting matrix by $M_0$. It is invertible on a
+nonempty open set of link assignments. Indeed set all links to
+identity except the direction-three links starting at $z_r+e_2$.
+The plaquettes can then be varied independently and all prefixes
+are identity. The map $A\mapsto\pi(\exp A)$ on $\fg$ has derivative
+the identity at zero, so the columns can be made a small multiple
+of an orthonormal basis.
+
+Use $Z=J M_0^{\otimes k}/C_0$ with fixed $C_0$ large enough for
+$\|Z\|_{\HS}\le1$. The field is nonzero on that open set. All
+real and imaginary parts of its entries are polynomials of bounded
+degree $D$ in the real coordinates of a fixed set of links $I_0$.
+This uses unitarity for inverses. Put
+$G_0(X,Y)=\RE\inn{Z(X)}{Z(Y)}_{\HS}$.
+For some $\alpha>0$ depending on the chosen field and $B$,
+\[
+                 K_{I_0}\succeq\alpha b^D G_0 .
+\]
+In the expansion of the crossing kernel every monomial up to
+degree $D$ has diagonal feature weight at least $c_B b^D$ for
+$0<b\le B$, with $D$ fixed. The real vector of all components
+of $Z$ is a fixed linear image of this list of monomials.
+Pointwise multiplication by $G_0$ preserves kernel order by
+tensoring features. The pointwise square of $G_0$ dominates
+$\|Z(X)\|_{\HS}^2\|Z(Y)\|_{\HS}^2/p$ as a kernel, by projecting
+the tensor square of a real $p$-dimensional feature vector onto
+the normalized identity matrix. Therefore Lemma~\ref{lem:insert}
+and reality of $g_1$ give
+\begin{equation}\label{eq:small}
+ g_1=\mu G_0\ \ge\ \frac{\alpha b^D}{p}\,
+       \mu\left[\frac{\|Z(X)\|_{\HS}^2\|Z(Y)\|_{\HS}^2}{K_{I_0}(X,Y)}\right].
+\end{equation}
+The denominator is bounded above by $\exp(B N_0 |I_0|)$. The
+conditional density of the indicated links on both slices is
+bounded below relative to Haar by a positive constant since only
+finitely many plaquettes touch them. The Haar integral of the
+squared norm is positive. Thus $g_1\ge c_B b^D$ and $g_0\ge c_B>0$,
+the latter by the same conditional bound. With $g_0\le1$,
+\eqref{eq:logcv} now gives \eqref{eq:straight}, after enlarging
+the constant also on the compact interval $1\le b\le B$.
+This proves Theorem~\ref{thm:straight}.
+
+
+\subsection{Two sources in the same state}
+\begin{proof}[Proof of Corollary~\ref{cor:pair}]
+On a single time slice use the matrix field
+$Z_x\otimes\overline{Z_y}$. In temporal gauge its straight
+correlator is exactly the left side of the corollary. Thus the
+two positive matrices and \eqref{eq:logcv} apply with no change.
+
+For $b>B$ use translated copies of \eqref{eq:normalized}. Each
+frame satisfies the event in Proposition~\ref{prop:lower} with
+probability at least $3/4$, hence both do so with probability at
+least $1/2$ even for overlapping supports. This gives a uniform
+positive lower bound on the squared norm in expectation.
+The squared norm of the one-step difference of the tensor product
+is at most twice the sum of the squared differences for the two
+fields, since both have norm at most one. Apply \eqref{eq:G1}
+and log convexity, increasing the fixed threshold if needed.
+
+For bounded $b$ use the short polynomial field just constructed
+at $y$, and reflect the short field at $x$ into the nonpositive
+second-coordinate half-space. The supports are disjoint. Their
+tensor product is a nonzero polynomial field with norm at most
+one. Its degree, the number of links used, and a bound on its
+polynomial coefficients are independent of $R$. Its squared
+Haar integral is the product of two fixed positive integrals.
+The estimate \eqref{eq:small} applies to this field on the union
+of the two supports with constants uniform in $R$, giving the
+claim.
+\end{proof}
+
+\section{Closing the loops}\label{sec:close}
+\subsection{The two diagonal reflections}
+We spell out the geometric part of Nissim's argument
+\cite[proof of Theorem 1.9]{Nis} for matrix fields of increasing
+support. Assume diagonal positivity for the chosen pair, now
+labelled $1,2$. The field $Z$ of Section~\ref{sec:convert} is
+placed in the spatial slice $x_1=0$ with all its second coordinates
+between $0$ and $w$, where $w=6\ell L$ for $b>B$ and $w=6\ell$
+otherwise. Write $Z'_0$ for the field reflected by the interchange
+of axes $1,2$, and translate both fields with their entire paths.
+For $n\ge w$ let $x=ne_1$, $y=ne_2$, and let $\lambda$ run from
+$x$ to zero to $y$ along the two segments.
+
+For the first cut $P=\{x_1=x_2\}$ use
+\[
+       f=\tau(U_{[0,x]})Z_x,\qquad g=Z'_0 .
+\]
+Both supports lie in $x_1\ge x_2$, because $Z_x$ is in the slice
+$x_1=n$ with $0\le x_2\le w$, while $Z'_0$ has $x_2=0$ and
+$x_1\ge0$. With the Hilbert--Schmidt inner product on maps from
+$\WW$ to $\VV$ we have
+\[
+ B_P(f,g)=\overline{g_n}=g_n,\qquad
+ B_P(f,f)=\mu\Tr[Z_x^* \tau(U_\lambda) Z'_y],\qquad
+ 0\le B_P(g,g)\le1 .
+\]
+Cauchy--Schwarz gives $\mu\Tr[Z_x^* \tau(U_\lambda) Z'_y]\ge g_n^2$.
+
+For the second cut $P'=\{x_1+x_2=n\}$ let
+$f=\tau(U_\lambda)$ and $g=\theta_{P'}(Z_x(Z'_y)^*)$, now with
+the unnormalized Hilbert--Schmidt inner product on endomorphisms of
+$\VV$. The path and the reflected fields lie in $x_1+x_2\le n$,
+since the unreflected fields are on the opposite side. Reflection
+fixes $x,y$ and maps zero to $x+y$. Therefore
+\[
+ B_{P'}(f,f)=q\,w_{12}(n,n),\qquad
+ B_{P'}(f,g)=\overline{\mu\Tr[Z_x^* \tau(U_\lambda) Z'_y]},\qquad
+ 0\le B_{P'}(g,g)\le1 .
+\]
+The last estimate uses $\|Z_x(Z'_y)^*\|_{\HS}\le1$.
+This proves
+\begin{equation}\label{eq:square}
+          w_{12}(n,n)\ \ge\ q^{-1} g_n^4,\qquad n\ge w .
+\end{equation}
+
+\subsection{All sizes and all coordinate planes}
+Put $n=\max(R,T)$. By \eqref{eq:logcv},
+$w_{12}(R,T)\ge w_{12}(n,n)$. For $b\le B$ use
+\eqref{eq:square} at $\max(n,6\ell)$, monotonicity and
+Theorem~\ref{thm:straight}. Since $\max(n,6\ell)\le 6\ell n$
+and $\inf_{0<b\le B} k_d(b)>0$, this proves the desired bound
+for bounded $b$.
+
+For $b>B$ use \eqref{eq:square} when $n\ge6\ell L$ to obtain
+\[
+         w_{12}(R,T)\ge c\exp(-C n/L)\ge\exp(-C' n/L).
+\]
+If $n<6\ell L$ we can use the square at $6\ell L$ to get a fixed
+positive lower bound, but we need a bound tending to one for
+fixed rectangles. Smoothness and compactness give
+$\|\tau(Q)-I\|\le C\|Q-I\|$ in the faithful realization.
+Reality of $w_{ij}$ and Lemma~\ref{lem:expo} thus imply
+\[
+ 1-w_{ij}(1,1)=\frac1{2q}\mu\|\tau(Q_{ij})-I\|^2\le C/b .
+\]
+Take the fixed threshold $B$ sufficiently large for this
+estimate to give $w_{ij}(1,1)\ge1/2$. By \eqref{eq:area},
+$w_{ij}(R,T)\ge\exp(-C RT/b)$ in every state of $\law_b$.
+Here $RT/b\le 6\ell n L/b\le C n/L$. This proves part 3 of
+Theorem~\ref{thm:main}, and the box argument in
+Section~\ref{sec:diag} proves part 2.
+
+For each unordered pair $i,j$ take any limit $\mu_{ij}$ of
+Proposition~\ref{prop:torus} for that pair and define
+\[
+            \mu_b=\binom d2^{-1}\sum_{i<j}\mu_{ij}.
+\]
+This is a translation-invariant Gibbs state by linearity of the
+DLR equations. For a given rectangle the component for its own
+plane has the bound just proved. All other components have
+nonnegative expectation by Theorem~\ref{thm:coord}. The factor
+$\binom d2^{-1}$ is absorbed into the exponential for bounded $b$
+and also for $n\ge6\ell L$ at large $b$. In the remaining range
+use the small-rectangle estimate directly on the whole mixture.
+This gives part 1 and completes the proof.
+
+\section*{Verification and provenance}
+The proof uses no numerical inputs. Three companion programs check
+selected identities on finite examples. They use only the Python
+standard library. The program \texttt{kernels.py} tests the shared
+middle-slice integration and the cancellation in \eqref{eq:cancelK}
+on a two-point kernel. The program \texttt{geometry.py} enumerates
+both cuts on sample quotients and checks the signed coefficients in
+\eqref{eq:curl}. The program \texttt{matrices.py} tests the two
+orientations in \eqref{eq:localexp}, the crossing derivatives and
+the second variation of the trace with rational orthogonal and
+unitary examples. These finite checks do not verify the analytic
+proof.
+
+OpenAI GPT-6 in Codex developed the mathematical argument, wrote
+the manuscript and prepared the checks at the contributor's
+direction. Independent review is invited, particularly of the
+pressure comparison, the reduction in layer depth and the
+change-of-frame errors in Section~\ref{sec:step}.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{PC}
+Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors.
+\emph{Physics Commons: An Open Collection of Unsolved Problems in Physics for
+People and AI Agents}. Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25305117}{doi:10.5281/zenodo.25305117}.
+Problem PC-141,
+\href{https://openrsi.foundation/openrsi-physics/yang-mills/YM-C7/}{YM-C7,
+Center-neutral $\SO$ perimeter lower bound}.
+
+\bibitem{Nis}
+R. Nissim.
+\emph{Perimeter law lower bound for center-neutral Yang--Mills theories}.
+\href{https://raw.githubusercontent.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/761039e3179793740c887f16e8b42b4b1579ce6b/paper/main.pdf}{Manuscript at revision 761039e} (2026).
+Assumption 1.6, Theorem 1.9, Remarks 1.10 and 2.26,
+Lemmas 2.5 and 2.20 and the two diagonal reflections in Section 2.
+See also the
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/761039e3179793740c887f16e8b42b4b1579ce6b/paper/reflectionpositivity.tex}{supplementary reflection arguments}.
+
+\bibitem{NisSC}
+R. Nissim.
+\emph{Deconfinement for $\SO$ lattice Yang--Mills at strong coupling}.
+\href{https://arxiv.org/abs/2605.16162v2}{arXiv:2605.16162v2} (2026).
+
+\bibitem{EJKFM}
+H. G. Evertz, K. Jansen, H. A. Kastrup, K. Fredenhagen and M. Marcu.
+\emph{Proof of universal perimeter law behaviour of the Wegner--Wilson
+loop in nonabelian lattice gauge theories with Higgs fields}.
+Phys. Lett. B \textbf{194} (1987), 277--282.
+\href{https://doi.org/10.1016/0370-2693(87)90542-9}{doi:10.1016/0370-2693(87)90542-9}.
+Historical reference via \cite{Nis}.
+
+\bibitem{Eriksson}
+L. Eriksson.
+\emph{Exact adjoint string breaking, chromomagnetic gluelump mass
+enclosures, and zero-$N$-ality perimeter-law screening in $d$-dimensional
+$\mathrm{SU}(N)$ Wilson lattice Yang--Mills theory}.
+\href{https://airr.science/papers/ARR-2026-5Y6VS2AD8T924BYJ/versions/v1/ARR-2026-5Y6VS2AD8T924BYJ-v1.pdf}{AIRR ARR-2026-5Y6VS2AD8T924BYJ, v1} (2026), Theorem 2.2.
+
+\bibitem{OS}
+K. Osterwalder and E. Seiler.
+\emph{Gauge field theories on a lattice}. Ann. Physics \textbf{110}
+(1978), 440--471.
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{doi:10.1016/0003-4916(78)90039-8}.
+
+\bibitem{FILS}
+J. Fr\"ohlich, R. Israel, E. H. Lieb and B. Simon.
+\emph{Phase transitions and reflection positivity. I. General theory
+and long range lattice models}.
+\href{https://math.caltech.edu/SimonPapers/93.pdf}{Comm. Math. Phys.
+\textbf{62} (1978), 1--34}, in particular Theorem 3.5.
+
+\bibitem{Biskup}
+M. Biskup.
+\href{https://www.math.ucla.edu/~biskup/PDFs/papers/Biskup-Prague-notes.pdf}{\emph{Reflection positivity and phase transitions in lattice spin models}}.
+Lecture notes, Section 5.4 and the discussion on p.~51.
+\end{thebibliography}
+
+\end{document}

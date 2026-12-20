@@ -1,0 +1,11 @@
+Shared slice: 24 exact two-step kernel comparisons
+Bond reduction: all 64 conditional numerators match
+Negative control: omitting the crossing denominator changes 64/64
+PASS (finite transfer-kernel examples)
+Tilted tori, N=4..9: 365640 plaquette/cut tests, 15912 crossings
+Two reflections: all square perimeters, n=1..24
+Disjoint columns and discrete curl: 49236 signed link checks
+PASS (finite geometry examples)
+SO(3): 8 exact noncommutative tests passed
+SU(3) in real coordinates: 8 exact noncommutative tests passed
+PASS (crossing signs, frame, plaquette Hessian, ordered products)
